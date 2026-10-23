@@ -69,7 +69,7 @@ folders += jd picture transit attach
 folders: $(folders)
 
 $(folders):
-	/bin/ln -s ~/screens/org/files/$@ .
+	/bin/ln -s ~/terminal/dirs/files/$@ .
 
 %.get %.syncup:
 	cd $(ffolder) && $(MAKE) $@
