@@ -179,8 +179,18 @@ turkey.jpg: pcloud/turkey.jpg
 
 Sources += signing.md
 
+## Downloads/Stell2628.pdf: signing.md
+Downloads/Stell2628.pdf: cloud/Stell2628-0.pdf Downloads/Stell2628.page.pdf
+	$(pdfdog)
+Downloads/Stell2628.page.pdf: cloud/Stell2628.pdf formDrop/jsig.30.pdf date_1.2.pdf
+	pdfjam $< 2 -o /dev/stdout | \
+	cpdf -stamp-on $(word 2, $^) -pos-left "100  300" \
+		-stdin -stdout | \
+	cpdf -stamp-on $(word 3, $^) -pos-left "300 -620" \
+		-stdin -stdout | \
+	cat > $@
+
 ## Signing
-Downloads/SFUF300.pdf: Makefile
 Downloads/SFUF300.pdf: cloud/SFUF300.pdf formDrop/jsig.30.pdf date_1.2.pdf
 	pdfjam $< 1 -o /dev/stdout | \
 	cpdf -stamp-on $(word 2, $^) -pos-left "50  160" \
