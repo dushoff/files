@@ -42,6 +42,19 @@ mystery.png: stash/funny.png ; $(rleft)
 
 ######################################################################
 
+Ignore += tmp
+## mkdir tmp ##
+
+chinConflict.pdf: tmp/chinConflict.print.pdf formDrop/jsig.30.pdf date_1.0.pdf name_1.0.pdf Makefile
+	pdfjam $< -o /dev/stdout | \
+	cpdf -stamp-on $(word 2, $^) -pos-left "380 200" \
+		-stdin -stdout | \
+	cpdf -stamp-on $(word 3, $^) -pos-left "380 -555" \
+		-stdin -stdout | \
+	cpdf -stamp-on $(word 4, $^) -pos-left "380 -540" \
+		-stdin -stdout | \
+	cat > $@
+
 coates.dushoff.pdf: stash/coates.print.pdf formDrop/jsig.30.pdf Makefile
 	pdfjam $< 1 -o /dev/stdout | \
 	cpdf -stamp-on $(word 2, $^) -pos-left "350 200" \
@@ -128,7 +141,6 @@ oglaza.lpr.pdf: Downloads/oglaza.pdf
 hiring.lpr.pdf: Downloads/hiring.pdf
 
 oviyaConflict.lpr.pdf: Downloads/oviyaConflict.pdf
-
 oviyaSig.pdf: oviyaConflict.lpr.pdf formDrop/jsig.25.pdf date_1.0.pdf name_1.0.pdf
 	pdfjam $< -o /dev/stdout | \
 	cpdf -stamp-on $(word 2, $^) -pos-left "380 200" \
