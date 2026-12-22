@@ -14,6 +14,8 @@ Ignore = target.mk
 -include makestuff/pyvenv.mk
 -include makestuff/python.def
 
+Sources = Makefile
+
 vim_session:
 	bash -ic "vmt Downloads.mk"
 
@@ -190,6 +192,15 @@ turkey.jpg: pcloud/turkey.jpg
 ######################################################################
 
 Sources += signing.md
+
+## Flatten with gs, not lpr: cups drops fields that evince saves without an appearance stream
+zhou.gs.pdf: Downloads/incompleteZhou.pdf
+	gs -q -dBATCH -dNOPAUSE -sDEVICE=pdfwrite -o $@ $<
+Downloads/zhou.signed.pdf: zhou.gs.pdf formDrop/jsig.30.pdf Makefile
+	pdfjam $< -o /dev/stdout | \
+	cpdf -stamp-on $(word 2, $^) -pos-left "170 275" \
+		-stdin -stdout | \
+	cat > $@
 
 ## Downloads/Stell2628.pdf: signing.md
 Downloads/Stell2628.pdf: cloud/Stell2628-0.pdf Downloads/Stell2628.page.pdf
@@ -457,12 +468,10 @@ nonoose.png: Downloads/noose.webp NO.sh.X
 
 ### Makestuff
 
-Sources += Makefile
-
 Ignore += makestuff
 msrepo = https://github.com/dushoff
 
-Makefile: makestuff/04.stamp
+Makefile: makestuff/05.stamp
 makestuff/%.stamp:
 	- $(RM) makestuff/*.stamp
 	(cd makestuff && $(MAKE) pull) || git clone --depth 1 $(msrepo)/makestuff
