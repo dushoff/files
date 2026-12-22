@@ -25,7 +25,7 @@ test.md:
 ######################################################################
 
 ## lpr.pdf from elsewhere to here
-## print.pdf stay in place
+## gs.pdf stay in place
 
 ## 2026 Jan 04 (Sun) mirroring Downloads from here, and using mirrors from 
 ## planning as well? Switch to just the former?
@@ -33,10 +33,10 @@ test.md:
 ## These are service mirrors for Downloads and controlled from there
 mirrors += jd picture transit attach
 
-olympia.pdf: stash/pdaRequest.print.pdf stash/olympia.pdf
+olympia.pdf: stash/pdaRequest.gs.pdf stash/olympia.pdf
 	pdfjam -o $@ $< 1 $(word 2, $^)
 
-stash/pdaRequest.print.pdf: stash/pdaRequest.pdf
+stash/pdaRequest.gs.pdf: stash/pdaRequest.pdf
 
 ######################################################################
 
@@ -47,7 +47,7 @@ mystery.png: stash/funny.png ; $(rleft)
 Ignore += tmp
 ## mkdir tmp ##
 
-chinConflict.pdf: tmp/chinConflict.print.pdf formDrop/jsig.30.pdf date_1.0.pdf name_1.0.pdf Makefile
+chinConflict.pdf: tmp/chinConflict.gs.pdf formDrop/jsig.30.pdf date_1.0.pdf name_1.0.pdf Makefile
 	pdfjam $< -o /dev/stdout | \
 	cpdf -stamp-on $(word 2, $^) -pos-left "380 200" \
 		-stdin -stdout | \
@@ -57,7 +57,7 @@ chinConflict.pdf: tmp/chinConflict.print.pdf formDrop/jsig.30.pdf date_1.0.pdf n
 		-stdin -stdout | \
 	cat > $@
 
-coates.dushoff.pdf: stash/coates.print.pdf formDrop/jsig.30.pdf Makefile
+coates.dushoff.pdf: stash/coates.gs.pdf formDrop/jsig.30.pdf Makefile
 	pdfjam $< 1 -o /dev/stdout | \
 	cpdf -stamp-on $(word 2, $^) -pos-left "350 200" \
 		-stdin -stdout | \
@@ -78,9 +78,9 @@ Downloads/all.pdf: $(wildcard Downloads/*.pdf)
 
 ## This directory has its own cloud, and references the focal cloud as pcloud
 
-pcloud/sevillaFiles.print.1-2.select.pdf: pcloud/sevillaFiles.pdf
+pcloud/sevillaFiles.gs.1-2.select.pdf: pcloud/sevillaFiles.pdf
 
-sevillaFiles += pcloud/sevillaRequest.print.1-2.select.pdf ##
+sevillaFiles += pcloud/sevillaRequest.gs.1-2.select.pdf ##
 sevillaFiles += stash/sevillaReg.1.receipt.pdf
 sevillaFiles += stash/sevillaFlights.2.receipt.pdf
 sevillaFiles += stash/sevillaRoom.3.receipt.pdf
@@ -89,9 +89,9 @@ sevilla.pdf: $(sevillaFiles)
 	$(pdfcat)
 
 ## select doesn't calculate the dependency, so this should not be commented
-pcloud/glasgowRequest.print.1-2.select.pdf: pcloud/glasgowRequest.pdf
+pcloud/glasgowRequest.gs.1-2.select.pdf: pcloud/glasgowRequest.pdf
 
-glasgowFiles = pcloud/glasgowRequest.print.1-2.select.pdf
+glasgowFiles = pcloud/glasgowRequest.gs.1-2.select.pdf
 glasgowFiles += stash/uberGLA.1.receipt.pdf
 glasgowFiles += stash/uberKelvin.2.receipt.pdf
 glasgowFiles += stash/porGla.3.receipt.pdf
@@ -138,12 +138,12 @@ Ignore += *.pdf *.png *.jpg
 
 ## Current
 
-oglaza.lpr.pdf: Downloads/oglaza.pdf
+oglaza.gs.pdf: Downloads/oglaza.pdf
 
-hiring.lpr.pdf: Downloads/hiring.pdf
+hiring.gs.pdf: Downloads/hiring.pdf
 
-oviyaConflict.lpr.pdf: Downloads/oviyaConflict.pdf
-oviyaSig.pdf: oviyaConflict.lpr.pdf formDrop/jsig.25.pdf date_1.0.pdf name_1.0.pdf
+oviyaConflict.gs.pdf: Downloads/oviyaConflict.pdf
+oviyaSig.pdf: oviyaConflict.gs.pdf formDrop/jsig.25.pdf date_1.0.pdf name_1.0.pdf
 	pdfjam $< -o /dev/stdout | \
 	cpdf -stamp-on $(word 2, $^) -pos-left "380 200" \
 		-stdin -stdout | \
@@ -157,12 +157,12 @@ oviyaSig.pdf: oviyaConflict.lpr.pdf formDrop/jsig.25.pdf date_1.0.pdf name_1.0.p
 
 ## Compile reimbursement requests
 
-pdaRequest.pdf: pdaRequest.lpr.pdf
+pdaRequest.pdf: pdaRequest.gs.pdf
 	pdfjam -o $@ $< 1
-Downloads/pdaRequest.pdf: pdaRequest.print.pdf stash/pdaNarrative.pdf stash/entertainment.pdf stash/phoenixForm.pdf
+Downloads/pdaRequest.pdf: pdaRequest.pdf stash/pdaNarrative.pdf stash/entertainment.pdf stash/phoenixForm.pdf
 	$(pdfcat)
 
-## Downloads/memEligible.print.pdf:
+## Downloads/memEligible.gs.pdf:
 
 ######################################################################
 
@@ -193,9 +193,7 @@ turkey.jpg: pcloud/turkey.jpg
 
 Sources += signing.md
 
-## Flatten with gs, not lpr: cups drops fields that evince saves without an appearance stream
 zhou.gs.pdf: Downloads/incompleteZhou.pdf
-	gs -q -dBATCH -dNOPAUSE -sDEVICE=pdfwrite -o $@ $<
 Downloads/zhou.signed.pdf: zhou.gs.pdf formDrop/jsig.30.pdf Makefile
 	pdfjam $< -o /dev/stdout | \
 	cpdf -stamp-on $(word 2, $^) -pos-left "170 275" \
@@ -222,22 +220,22 @@ Downloads/SFUF300.pdf: cloud/SFUF300.pdf formDrop/jsig.30.pdf date_1.2.pdf
 		-stdin -stdout | \
 	cat > $@
 
-rwandaTransfer.pdf: stash/rwandaTransfer.print.pdf formDrop/jsig.30.pdf Makefile
+rwandaTransfer.pdf: stash/rwandaTransfer.gs.pdf formDrop/jsig.30.pdf Makefile
 	pdfjam $< 2 -o /dev/stdout | \
 	cpdf -stamp-on $(word 2, $^) -pos-left "360 252" \
 		-stdin -stdout | \
 	cat > $@
 
-Downloads/rwandaTransfer.pdf: stash/rwandaTransfer.print.pdf rwandaTransfer.pdf
+Downloads/rwandaTransfer.pdf: stash/rwandaTransfer.gs.pdf rwandaTransfer.pdf
 	pdfjam $< 1 $(word 2, $^) 1 $< 3 -o $@
 
-jezreelTransfer.sig.pdf: stash/jezreelTransfer.print.pdf formDrop/jsig.30.pdf Makefile
+jezreelTransfer.sig.pdf: stash/jezreelTransfer.gs.pdf formDrop/jsig.30.pdf Makefile
 	pdfjam $< 2 -o /dev/stdout | \
 	cpdf -stamp-on $(word 2, $^) -pos-left "270 190" \
 		-stdin -stdout | \
 	cat > $@
 
-jezreelTransfer.pages.pdf: stash/jezreelTransfer.print.pdf jezreelTransfer.sig.pdf Makefile
+jezreelTransfer.pages.pdf: stash/jezreelTransfer.gs.pdf jezreelTransfer.sig.pdf Makefile
 	pdfjam -o $@ $< 1 $(word 2, $^)
 
 pcloud/durrantReferral.pdf: cloud/durrantReferral.pdf formDrop/jsig.30.pdf
@@ -252,19 +250,19 @@ Downloads/dongXuanFinal.sig.pdf: pcloud/dongXuan.pdf formDrop/jsig.30.pdf
 		-stdin -stdout | \
 	cat > $@
 
-Downloads/hkuEFT.pdf: pcloud/hkuEFT.print.pdf formDrop/jsig.30.pdf Makefile
+Downloads/hkuEFT.pdf: pcloud/hkuEFT.gs.pdf formDrop/jsig.30.pdf Makefile
 	pdfjam $< -o /dev/stdout | \
 	cpdf -stamp-on $(word 2, $^) -pos-left "117 167" \
 		-stdin -stdout | \
 	cat > $@
 
-Downloads/mckeeFirst.signed.pdf: Downloads/mckeeFirst.print.pdf formDrop/jsig.30.pdf Makefile
+Downloads/mckeeFirst.signed.pdf: Downloads/mckeeFirst.gs.pdf formDrop/jsig.30.pdf Makefile
 	pdfjam $< -o /dev/stdout | \
 	cpdf -stamp-on $(word 2, $^) -pos-left "400 257" \
 		-stdin -stdout | \
 	cat > $@
 
-Downloads/HutchLabGrade.pdf: cloud/HutchLabGrade.print.pdf formDrop/jsig.30.pdf
+Downloads/HutchLabGrade.pdf: cloud/HutchLabGrade.gs.pdf formDrop/jsig.30.pdf
 	pdfjam $< -o /dev/stdout | \
 	cpdf -stamp-on $(word 2, $^) -pos-left "150 275" \
 		-stdin -stdout | \
@@ -346,7 +344,7 @@ Downloads/spc.pdf: Downloads/proposal.pdf Downloads/previewBudgetModule.pdf
 Ignore += name.txt
 
 ## cloud/key.pdf
-key.sig.pdf: cloud/key.print.pdf formDrop/jsig.30.pdf 26313.echo.txt.pdf
+key.sig.pdf: cloud/key.gs.pdf formDrop/jsig.30.pdf 26313.echo.txt.pdf
 	pdfjam $< 1 -o /dev/stdout | \
 	cpdf -stamp-on $(word 2, $^) -pos-left "148 118" \
 		-stdin -stdout | \
@@ -355,13 +353,13 @@ key.sig.pdf: cloud/key.print.pdf formDrop/jsig.30.pdf 26313.echo.txt.pdf
 	pdfjam -o $@ /dev/stdin 1 $< 2
 
 ## cloud/hutchCurrent.pdf (gD here)
-hutchCurrent.pdf: cloud/hutchCurrent.print.pdf formDrop/jsig.30.pdf Makefile
+hutchCurrent.pdf: cloud/hutchCurrent.gs.pdf formDrop/jsig.30.pdf Makefile
 	pdfjam $< 1 -o /dev/stdout | \
 	cpdf -stamp-on $(word 2, $^) -pos-left "365 262" \
 		-stdin -stdout | \
 	cat > $@
 
-W9.signed.pdf: cloud/W9.print.pdf formDrop/jsig.30.pdf date_1.2.pdf
+W9.signed.pdf: cloud/W9.gs.pdf formDrop/jsig.30.pdf date_1.2.pdf
 	pdfjam $< 1 -o /dev/stdout | \
 	cpdf -stamp-on $(word 2, $^) -pos-left "155 255" \
 		-stdin -stdout | \
@@ -369,7 +367,7 @@ W9.signed.pdf: cloud/W9.print.pdf formDrop/jsig.30.pdf date_1.2.pdf
 		-stdin -stdout | \
 	cat > $@
 
-UMD_wire.pdf: cloud/UMD_wire.print.pdf formDrop/jsig.30.pdf date_1.2.pdf name_1.2.pdf
+UMD_wire.pdf: cloud/UMD_wire.gs.pdf formDrop/jsig.30.pdf date_1.2.pdf name_1.2.pdf
 	pdfjam $< 1 -o /dev/stdout | \
 	cpdf -stamp-on $(word 2, $^) -pos-left "310  105" \
 		-stdin -stdout | \
@@ -388,7 +386,7 @@ GammaPowerLaw.pdf: cloud/GammaPowerLaw.tex
 UMD_sub.pdf: W9.signed.pdf UMD_wire.pdf
 	$(pdfdog)
 
-Stelmach_form.signed.pdf: Stelmach_form.print.pdf formDrop/jsig.30.pdf
+Stelmach_form.signed.pdf: Stelmach_form.gs.pdf formDrop/jsig.30.pdf
 	pdfjam $< 2 -o /dev/stdout | \
 	cpdf -stamp-on $(word 2, $^) -pos-left "420 330" \
 		-stdin -stdout | \
@@ -427,18 +425,18 @@ nonoose.png: Downloads/noose.webp NO.sh.X
 
 ## Printing
 ## If we want to take stuff directly from pcloud (or maybe stash?)
-## To use a local file, use .print instead (from forms.mk)
-%.lpr.pdf: pcloud/%.pdf | ~/PDF
-	$(cups_print)
+## Local files are handled by forms.mk
+%.gs.pdf: pcloud/%.pdf
+	$(gs_print)
 
-%.lpr.pdf: Downloads/%.pdf | ~/PDF
-	$(cups_print)
+%.gs.pdf: Downloads/%.pdf
+	$(gs_print)
 
-%.lpr.pdf: stash/%.pdf | ~/PDF
-	$(cups_print)
+%.gs.pdf: stash/%.pdf
+	$(gs_print)
 
-%.lpr.pdf: cloud/%.pdf | ~/PDF
-	$(cups_print)
+%.gs.pdf: cloud/%.pdf
+	$(gs_print)
 
 ######################################################################
 
